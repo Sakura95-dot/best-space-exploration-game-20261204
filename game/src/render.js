@@ -437,7 +437,7 @@ export function createRenderer(canvas) {
     ctx.fillText('ASTRA SURVEY', view.w / 2, view.h / 2 - 84);
     ctx.fillStyle = DIM;
     ctx.font = '17px system-ui, sans-serif';
-    ctx.fillText('Pilot the SS Wayfarer. Chart all 9 sites before the survey window closes.', view.w / 2, view.h / 2 - 48);
+    ctx.fillText('Pilot the SS Wayfarer. Chart all 10 sites before the survey window closes.', view.w / 2, view.h / 2 - 48);
     ctx.fillText('Scan planets, bank resources, mind your fuel — and dock at Meridian Station to refuel.', view.w / 2, view.h / 2 - 22);
     ctx.fillStyle = INK;
     ctx.font = '600 16px system-ui, sans-serif';

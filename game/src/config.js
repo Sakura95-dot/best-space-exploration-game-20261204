@@ -15,7 +15,7 @@ export const START_FUEL = 100;
 
 export const BEST_KEY = 'astra-survey-best';
 
-// The Veridian Reach: one home station and nine places worth reaching.
+// The Veridian Reach: one home station and ten places worth reaching.
 // kind: 'station' | 'planet' | 'belt' | 'anomaly'. resource is what a scan banks.
 export const BODIES = [
   { id: 'meridian', name: 'Meridian Station', kind: 'station', x: 1800, y: 1300, r: 46, color: '#8fd3ff', resource: 'Fuel', amount: 0, blurb: 'Home berth. Dock here to refuel and repair the hull.' },
@@ -28,6 +28,7 @@ export const BODIES = [
   { id: 'halcyon', name: 'Halcyon', kind: 'planet', x: 2050, y: 900, r: 118, color: '#d8b25e', resource: 'Helium-3', amount: 58, blurb: 'A banded gas giant with a storm eye. Skim the rings, mind the pull.' },
   { id: 'shattered', name: 'The Shattered Belt', kind: 'belt', x: 1100, y: 1450, r: 150, color: '#9a938a', resource: 'Titanium', amount: 29, blurb: 'A broken moon, still falling. Salvage drifts between the rocks.' },
   { id: 'whisper', name: 'The Whisper Signal', kind: 'anomaly', x: 2650, y: 1350, r: 40, color: '#e8e6ff', resource: 'Data Cores', amount: 70, blurb: 'A repeating signal from nothing at all. It answers back in prime numbers.' },
+  { id: 'cinder', name: 'Cinder Hollow', kind: 'planet', x: 820, y: 1050, r: 48, color: '#c96f4a', resource: 'Helium-3', amount: 36, blurb: 'A scorched crater world still warm to the touch. Helium-3 pools in the ash fields.' },
 ];
 
 // Salvage pods drifting in open space: small fuel and credit pickups.

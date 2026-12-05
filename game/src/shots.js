@@ -66,7 +66,7 @@ export function stageShot(name, world) {
     placeNear(world, 'whisper', -200, 80);
     st.ship.thrusting = false;
     st.log.unshift('T+05:42  Scanned The Whisper Signal — 70 Data Cores banked (+560 cr).');
-    st.log.unshift('T+05:42  All 9 sites charted. The Reach is mapped.');
+    st.log.unshift('T+05:42  All 10 sites charted. The Reach is mapped.');
     return { screen: SCREEN_COMPLETE, best: 812 };
   }
   return { screen: SCREEN_TITLE, best: 0 };

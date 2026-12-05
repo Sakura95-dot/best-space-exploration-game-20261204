@@ -93,7 +93,7 @@ function runGame() {
     world.reset();
     accumulator = 0;
     screen = SCREEN_PLAY;
-    announce('Playing. Chart all 9 sites before the survey window closes.');
+    announce('Playing. Chart all 10 sites before the survey window closes.');
   }
 
   function endGame(complete) {

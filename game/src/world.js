@@ -99,7 +99,7 @@ export function createWorld(rnd) {
     state.message = '';
     state.messageUntil = 0;
     scatterSalvage();
-    log('Launch from Meridian Station. Chart the Reach — scan all 9 sites before the window closes.');
+    log('Launch from Meridian Station. Chart the Reach — scan all 10 sites before the window closes.');
     log('Tip: thrust with WASD or arrows. Click a planet to set a nav target. E scans when close.');
   }
 
@@ -130,7 +130,7 @@ export function createWorld(rnd) {
     log(body.blurb);
     if (state.discoveries >= 9) {
       state.complete = true;
-      log('All 9 sites charted. The Reach is mapped — return to Meridian Station, Surveyor.');
+      log('All 10 sites charted. The Reach is mapped — return to Meridian Station, Surveyor.');
       return EVENT_SCANNED | EVENT_COMPLETE;
     }
     return EVENT_SCANNED;

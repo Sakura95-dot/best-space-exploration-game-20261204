@@ -11,8 +11,9 @@ bounty.
 ## The game
 
 Pilot the survey ship **SS Wayfarer** through the Veridian Reach. Chart all
-**9 sites** — Aurelia, Thalassa, Vireo, Kestrel, Pyra, Nocturne, Halcyon, the
-Shattered Belt and the Whisper Signal — before the 7-minute survey window
+**10 sites** — Aurelia, Thalassa, Vireo, Kestrel, Pyra, Nocturne, Halcyon, the
+Shattered Belt, the Whisper Signal and Cinder Hollow (added in the round-2
+revision: a scorched crater world banking Helium-3) — before the 7-minute survey window
 closes. Scan a site up close to bank its resource (Titanium, Water Ice,
 Helium-3, Bio Samples, Xenocrystals, Data Cores) for credits. Fuel burns while
 you thrust; dock at Meridian Station to refuel and repair. Hard impacts dent
@@ -59,7 +60,7 @@ requests — every file the page loads is under `game/`.
 - `vendor/makefun-game.ts` — the kit's library, unchanged.
 - `game/index.html` + `game/src/*.js` — the game, vanilla JS + canvas, ES
   modules, dependency-free:
-  - `config.js` — tunables and the nine bodies of the Reach
+  - `config.js` — tunables and the ten bodies of the Reach
   - `random.js` — seeded RNG (`?seed=N` reproduces a sky)
   - `world.js` — physics, scanning, salvage, collisions, clock, log
   - `input.js` — keyboard + mouse
