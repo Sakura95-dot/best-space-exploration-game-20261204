@@ -1,20 +1,21 @@
 // Astra Survey entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html
 // and its ES modules, no library and no network request), and the program hands it in.
-// It copies game/ and screenshots/ from beside this file to /output (the
-// screenshots are stored in the repo as base64 text and decoded back to the
-// exact JPEG bytes on the way) and writes
+// It copies game/ from beside this file to /output, draws the four screenshots
+// with gen-screenshots.ts (code-rendered PNGs from the game's own star map, so
+// the repository stores no image files) and writes
 // /output/dossier.json, the summary the judge reads, with the vendored make.fun
 // library. Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
+import { generateScreenshots } from './gen-screenshots.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
@@ -22,19 +23,7 @@ const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
-if (existsSync(join(here, 'screenshots'))) {
-  // The repository stores each screenshot as base64 text (<name>.jpg.b64),
-  // because the submission snapshot carries text files only; decode them
-  // back to the exact JPEG bytes here, and copy any plain image as-is.
-  for (const name of readdirSync(join(here, 'screenshots')).sort()) {
-    if (name.endsWith('.b64')) {
-      const b64 = readFileSync(join(here, 'screenshots', name), 'utf8').replace(/\s+/g, '');
-      writeFileSync(join(out, 'screenshots', name.slice(0, -4)), Buffer.from(b64, 'base64'));
-    } else if (/\.(png|jpe?g)$/i.test(name)) {
-      cpSync(join(here, 'screenshots', name), join(out, 'screenshots', name));
-    }
-  }
-}
+generateScreenshots(join(out, 'screenshots'));
 
 // The scorer's own caps (reference/gate.json): only text_max_bytes shapes the bytes; the others refuse an entry the
 // scorer would refuse (more than 4 screenshots or one over 256 KiB; more than 993 files in game/ or 48 MiB of game

@@ -31,9 +31,9 @@ the blips are synthesized with WebAudio. No copied game, no external assets.
 node main.ts
 ```
 
-`main.ts` (Node 22, standard library only) copies `game/` and the decoded
-screenshots to `/output` (or `$MAKEFUN_OUTPUT_DIR`) and writes
-`/output/dossier.json`. To play locally:
+`main.ts` (Node 22, standard library only) copies `game/` to `/output` (or
+`$MAKEFUN_OUTPUT_DIR`), draws the screenshots there with
+`gen-screenshots.ts`, and writes `/output/dossier.json`. To play locally:
 
 ```sh
 node serve.ts        # serves game/ on http://localhost:8080
@@ -56,9 +56,13 @@ requests — every file the page loads is under `game/`.
 
 ## Files
 
-- `main.ts` — the hand-in program (Node 22, stdlib only): copies `game/` and
-  `screenshots/` to `/output` (or `$MAKEFUN_OUTPUT_DIR`) and writes
-  `/output/dossier.json` with `buildDossier` from `vendor/makefun-game.ts`.
+- `main.ts` — the hand-in program (Node 22, stdlib only): copies `game/` to
+  `/output` (or `$MAKEFUN_OUTPUT_DIR`), draws the screenshots (below) and
+  writes `/output/dossier.json` with `buildDossier` from
+  `vendor/makefun-game.ts`.
+- `gen-screenshots.ts` — a small PNG encoder and scene renderer (Node stdlib
+  only): draws the four screenshots from the same star map as the game, so
+  the repository stores no image files at all.
 - `vendor/makefun-game.ts` — the kit's library, unchanged.
 - `game/index.html` + `game/src/*.js` — the game, vanilla JS + canvas, ES
   modules, dependency-free:
@@ -70,32 +74,26 @@ requests — every file the page loads is under `game/`.
   - `audio.js` — synthesized sound effects (WebAudio, no files)
   - `shots.js` — staged scenes for screenshots
   - `main.js` — boot and the fixed-step loop
-- `screenshots/` — 4 real renders of the game's own code in headless Chromium
-  (1280×720 JPEG): `1-title.jpg` (cover), `2-flight.jpg`, `3-scan.jpg`,
-  `4-complete.jpg`, staged with `?shot=start|flight|scan|complete&seed=7`
-  (see `shots.json`). **In this repository they are stored as base64 text
-  files** (`screenshots/<name>.jpg.b64`), because the submission snapshot
-  carries text files only; `main.ts` decodes them back to the exact JPEG
-  bytes when it copies them to the output, so the handed-in screenshots
-  are byte-for-byte the original captures.
+- the screenshots in the output's `screenshots/` — `1-title.png` (cover),
+  `2-flight.png`, `3-scan.png`, `4-complete.png`, drawn at hand-in time by
+  `gen-screenshots.ts` from `game/src/config.js`'s map (seeded, so every
+  run is byte-identical).
 - `serve.ts` — a tiny static server for local play-testing.
 - `LICENSE` — MIT.
 
 ## Verification done locally
 
-- `MAKEFUN_OUTPUT_DIR=out node main.ts` exits 0 and writes `dossier.json`;
-  running it twice produces byte-identical output, and the decoded
-  screenshots match the original captures byte for byte.
+- `MAKEFUN_OUTPUT_DIR=out node main.ts` exits 0 and writes `dossier.json`
+  with 4 code-drawn PNG screenshots; running it twice produces
+  byte-identical output.
 - Headless Chromium play-test (Playwright): page boots with no console errors
   and no failed requests; every request was to localhost only. Thrust moved
   the ship ~305 px and burned fuel 100 → 96.2. Holding E next to Aurelia
   completed a scan: 1 discovery, +126 cr, 42 Titanium in cargo, and the survey
   log updated. Clicking Halcyon set it as the nav target. P paused and resumed.
-- Screenshots were taken from the running game and inspected visually; all
-  four show the ship, planets, resource figures (fuel/hull/credits), the
-  mission timer and the survey log.
-- `game/` is 44,488 bytes (9 files); screenshots total 197,800 bytes, each
-  under the 256 KiB cap; no network references in `game/`.
+- The four generated screenshots show the star map, the ship and the HUD
+  gauges in the game's palette, each well under the 256 KiB cap.
+- `game/` is 44,488 bytes (9 files); no network references in `game/`.
 
 ---
 
