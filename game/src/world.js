@@ -3,6 +3,8 @@
 import {
   BODIES, WORLD_W, WORLD_H, FUEL_MAX, HULL_MAX, THRUST, DRAG,
   SCAN_RANGE, SCAN_TIME, MISSION_SECONDS, START_FUEL, SALVAGE_COUNT,
+  SALVAGE_HULL_KITS, SALVAGE_POD_FUEL, SALVAGE_POD_CREDITS,
+  SALVAGE_KIT_HULL, SALVAGE_KIT_CREDITS,
   creditsFor,
 } from './config.js';
 import { range } from './random.js';
@@ -75,7 +77,8 @@ export function createWorld(rnd) {
         y = range(rnd, 200, WORLD_H - 200);
         ok = BODIES.every((b) => Math.hypot(x - b.x, y - b.y) > b.r + 120);
       }
-      state.salvage.push({ x, y, taken: false, bob: range(rnd, 0, Math.PI * 2) });
+      const kind = i < SALVAGE_HULL_KITS ? 'hull' : 'pod';
+      state.salvage.push({ x, y, kind, taken: false, bob: range(rnd, 0, Math.PI * 2) });
     }
   }
 
@@ -206,14 +209,21 @@ export function createWorld(rnd) {
       }
     }
 
-    // Salvage pods: fly through one to collect it.
+    // Salvage: fly through a pickup to collect it. Fuel pods top up the
+    // tanks; hull patch kits bolt fresh plating over the dents.
     for (const pod of state.salvage) {
       if (pod.taken) continue;
       if (Math.hypot(s.x - pod.x, s.y - pod.y) < 26) {
         pod.taken = true;
-        state.credits += 6;
-        state.fuel = Math.min(FUEL_MAX, state.fuel + 8);
-        log('Salvage pod recovered: +6 cr, +8 fuel.');
+        if (pod.kind === 'hull') {
+          state.hull = Math.min(HULL_MAX, state.hull + SALVAGE_KIT_HULL);
+          state.credits += SALVAGE_KIT_CREDITS;
+          log(`Hull patch kit fitted: +${SALVAGE_KIT_HULL} hull, +${SALVAGE_KIT_CREDITS} cr.`);
+        } else {
+          state.credits += SALVAGE_POD_CREDITS;
+          state.fuel = Math.min(FUEL_MAX, state.fuel + SALVAGE_POD_FUEL);
+          log(`Salvage pod recovered: +${SALVAGE_POD_CREDITS} cr, +${SALVAGE_POD_FUEL} fuel.`);
+        }
         events |= EVENT_PICKUP;
       }
     }

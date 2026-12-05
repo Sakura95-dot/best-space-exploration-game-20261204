@@ -216,12 +216,16 @@ export function createRenderer(canvas) {
     for (const pod of state.salvage) {
       if (pod.taken) continue;
       const p = worldToScreen(pod.x, pod.y + Math.sin(now / 500 + pod.bob) * 4);
-      ctx.strokeStyle = '#ffd166';
+      // Fuel pods are gold rings; hull patch kits are green squares, so a
+      // damaged ship can tell at a glance which pickup it is steering for.
+      const kit = pod.kind === 'hull';
+      ctx.strokeStyle = kit ? '#7dffb0' : '#ffd166';
       ctx.lineWidth = 1.6;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
+      if (kit) ctx.rect(p.x - 8, p.y - 8, 16, 16);
+      else ctx.arc(p.x, p.y, 9, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = '#ffd166';
+      ctx.fillStyle = kit ? '#7dffb0' : '#ffd166';
       ctx.font = 'bold 11px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('+', p.x, p.y + 4);

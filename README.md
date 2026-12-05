@@ -17,8 +17,10 @@ revision: a scorched crater world banking Helium-3) — before the 7-minute surv
 closes. Scan a site up close to bank its resource (Titanium, Water Ice,
 Helium-3, Bio Samples, Xenocrystals, Data Cores) for credits. Fuel burns while
 you thrust; dock at Meridian Station to refuel and repair. Hard impacts dent
-the hull. Salvage pods drifting in open space give small fuel and credit
-pickups. A survey log (bottom-left) records every discovery.
+the hull. Salvage drifting in open space comes in two kinds: gold fuel pods
+(fuel and credits) and green hull patch kits that bolt fresh plating over the
+dents — a damaged surveyor can patch up between dockings. A survey log
+(bottom-left) records every discovery.
 
 Original art, names and music: everything is drawn in code on a canvas, and
 the blips are synthesized with WebAudio. No copied game, no external assets.

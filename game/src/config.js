@@ -31,8 +31,15 @@ export const BODIES = [
   { id: 'cinder', name: 'Cinder Hollow', kind: 'planet', x: 820, y: 1050, r: 48, color: '#c96f4a', resource: 'Helium-3', amount: 36, blurb: 'A scorched crater world still warm to the touch. Helium-3 pools in the ash fields.' },
 ];
 
-// Salvage pods drifting in open space: small fuel and credit pickups.
+// Salvage drifting in open space comes in two kinds: fuel pods (fuel +
+// credits) and hull patch kits (hull plating + a small finder credit), so a
+// banged-up surveyor has a reason to detour between dockings.
 export const SALVAGE_COUNT = 14;
+export const SALVAGE_HULL_KITS = 4; // of SALVAGE_COUNT, how many are patch kits
+export const SALVAGE_POD_FUEL = 8;
+export const SALVAGE_POD_CREDITS = 6;
+export const SALVAGE_KIT_HULL = 18;
+export const SALVAGE_KIT_CREDITS = 3;
 
 export const RESOURCE_VALUE = {
   'Titanium': 3,
